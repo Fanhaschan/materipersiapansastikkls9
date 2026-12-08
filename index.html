@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Belajar SAS Informatika — Kelas IX MTsN 3 Tanah Datar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            madrasah: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Transisi Tab */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mode Cetak (Print Friendly) */
+    @media print {
+      .no-print { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 2rem; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-8">
+
+  <!-- Toast Notifikasi Pengganti Alert -->
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 transition-all duration-300">
+    <span id="toast-icon" class="text-xl">💡</span>
+    <p id="toast-msg" class="text-sm font-medium leading-snug"></p>
+  </div>
+
+  <!-- Header Madrasah & Judul Portal -->
+  <header class="bg-gradient-to-br from-madrasah-900 via-madrasah-800 to-emerald-700 text-white shadow-lg relative overflow-hidden">
+    <!-- Dekorasi Geometri Halus -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+      </svg>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8 relative z-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3.5">
+          <!-- Emblem SVG Madrasah & Informatika -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-sm border border-amber-300/40 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-8 h-8 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold mb-1">
+              <span>MTsN 3 TANAH DATAR</span>
+              <span>•</span>
+              <span>TP 2026/2027</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white">
+              Siap Sukses SAS: Informatika
+            </h1>
+            <p class="text-emerald-100 text-xs sm:text-sm mt-0.5">
+              Kelas IX (Sembilan) • Semester Ganjil — Kisi-Kisi, Rangkuman & Simulasi Soal
+            </p>
+          </div>
+        </div>
+
+        <!-- Tombol Cetak / PDF -->
+        <div class="flex items-center gap-2 no-print self-start sm:self-center">
+          <button onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 active:scale-95 transition text-xs sm:text-sm font-semibold text-white border border-white/20 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Cetak / Simpan PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigasi Tab Desktop & Tablet -->
+      <nav class="mt-6 grid grid-cols-3 gap-2 sm:gap-3 bg-black/20 p-1.5 rounded-2xl backdrop-blur-sm border border-white/10 no-print" aria-label="Navigasi Halaman">
+        <button onclick="switchTab('kisi')" id="nav-kisi" class="nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-madrasah-900 shadow">
+          <span>📋</span>
+          <span>1. Kisi-Kisi</span>
+        </button>
+        <button onclick="switchTab('materi')" id="nav-materi" class="nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-emerald-100 hover:bg-white/10">
+          <span>📚</span>
+          <span>2. Rangkuman</span>
+        </button>
+        <button onclick="switchTab('soal')" id="nav-soal" class="nav-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-emerald-100 hover:bg-white/10">
+          <span>✍️</span>
+          <span>3. Contoh Soal</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 1: KISI-KISI UJIAN                                -->
+    <!-- ========================================================= -->
+    <section id="tab-kisi" class="tab-panel active space-y-6">
+      <!-- Banner Petunjuk Khusus SAS -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-madrasah-600">Dokumen Acuan Belajar</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Kisi-Kisi Sumatif Akhir Semester (SAS)</h2>
+            <p class="text-sm text-slate-600 mt-1">Pahami kompetensi yang akan diujikan serta 3 bentuk soal yang muncul pada lembar ujian besok.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="filterKisi('all', this)" class="kisi-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-madrasah-700 text-white shadow-sm">Semua Topik</button>
+            <button onclick="filterKisi('bk', this)" class="kisi-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Berpikir Komputasional</button>
+            <button onclick="filterKisi('excel', this)" class="kisi-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Microsoft Excel</button>
+            <button onclick="filterKisi('konten', this)" class="kisi-filter-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Konten Digital</button>
+          </div>
+        </div>
+
+        <!-- 3 Bentuk Soal Ujian -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="flex items-center gap-2 font-bold text-emerald-900 text-sm">
+              <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-xs">1</span>
+              <span>PG Sederhana</span>
+            </div>
+            <p class="text-xs text-emerald-800 mt-1.5 leading-relaxed">Memilih <strong>1 (satu)</strong> jawaban yang dianggap paling benar dari pilihan A, B, C, atau D.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="flex items-center gap-2 font-bold text-amber-900 text-sm">
+              <span class="w-6 h-6 rounded-lg bg-amber-500 text-white flex items-center justify-center text-xs">2</span>
+              <span>PG Kompleks</span>
+            </div>
+            <p class="text-xs text-amber-800 mt-1.5 leading-relaxed">Memilih <strong>2 (dua)</strong> jawaban yang benar sekaligus. Pastikan mencentang dua opsi!</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <div class="flex items-center gap-2 font-bold text-indigo-900 text-sm">
+              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs">3</span>
+              <span>PG Kompleks (B - S)</span>
+            </div>
+            <p class="text-xs text-indigo-800 mt-1.5 leading-relaxed">Menentukan nilai <strong>Benar (B)</strong> atau <strong>Salah (S)</strong> untuk setiap pernyataan yang disajikan.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Kisi-Kisi Responsif -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4 font-bold w-12 text-center">No</th>
+                <th class="py-3.5 px-4 font-bold">Materi Pokok</th>
+                <th class="py-3.5 px-4 font-bold">Konteks / Sub-Materi</th>
+                <th class="py-3.5 px-4 font-bold">Indikator Soal (Kemampuan yang Diuji)</th>
+                <th class="py-3.5 px-4 font-bold text-center">No. Soal</th>
+              </tr>
+            </thead>
+            <tbody id="kisi-table-body" class="divide-y divide-slate-100 text-sm">
+              <!-- Baris 1 -->
+              <tr class="kisi-row hover:bg-slate-50 transition" data-cat="bk">
+                <td class="py-3.5 px-4 text-center font-bold text-slate-500">1</td>
+                <td class="py-3.5 px-4 font-bold text-emerald-700">Berpikir Komputasional: Pilar Dasar</td>
+                <td class="py-3.5 px-4 text-slate-700">Persiapan Kemah Regu Elang MTsN</td>
+                <td class="py-3.5 px-4 text-slate-600">Mengidentifikasi penerapan <strong>Pengenalan Pola</strong> (barang yang selalu terlupa), <strong>Abstraksi</strong> (mengabaikan urusan transportasi), dan <strong>Dekomposisi</strong> (pembagian tugas tenda & konsumsi).</td>
+                <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">1 – 3</span></td>
+              </tr>
+              <!-- Baris 2 -->
+              <tr class="kisi-row hover:bg-slate-50 transition" data-cat="bk">
+                <td class="py-3.5 px-4 text-center font-bold text-slate-500">2</td>
+                <td class="py-3.5 px-4 font-bold text-emerald-700">Berpikir Komputasional: Rute & Pola Waktu</td>
+                <td class="py-3.5 px-4 text-slate-700">Denah Rute ke Madrasah (Rute A, B, C)</td>
+                <td class="py-3.5 px-4 text-slate-600">Memilih algoritma rute tercepat berdasarkan jam berangkat (06.00 WIB), melakukan dekomposisi rute saat Rute A ditutup, dan menyimpulkan pola kemacetan jam 06.30–07.15.</td>
+                <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">4 – 6</span></td>
+              </tr>
+              <!-- Baris 3 -->
+              <tr class="kisi-row hover:bg-slate-50 transition" data-cat="bk">
+                <td class="py-3.5 px-4 text-center font-bold text-slate-500">3</td>
+                <td class="py-3.5 px-4 font-bold text-emerald-700">Berpikir Komputasional: Algoritma & Debugging</td>
+                <td class="py-3.5 px-4 text-slate-700">Prosedur <em>e-Voting</em> Ketua OSIM</td>
+                <td class="py-3.5 px-4 text-slate-600">Menyusun urutan algoritma <em>e-voting</em> yang logis, menentukan syarat autentikasi (NIS & Password), menganalisis bug jika menekan <em>Logout</em> terlalu awal, dan mengevaluasi solusi antrean lab.</td>
+                <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-mono text-xs font-bold">7 – 10</span></td>
+              </tr>
+              <!-- Baris 4 -->
+              <tr class="kisi-row hover:bg-slate-50 transition" data-cat="excel">
+                <td class="py-3.5 px-4 text-center font-bold text-slate-500">4</td>
+                <td class="py-3.5 px-4 font-bold text-blue-700">Microsoft Excel: Formula & Fungsi Dasar</td>
+                <td class="py-3.5 px-4 text-slate-700">Tabel Nilai Siswa (Word & Excel)</td>
+                <td class="py-3.5 px-4 text-slate-600">Mengenal ikon <strong>AutoSum ($\sum$)</strong>, simbol operator perkalian (<code class="bg-slate-100 px-1 rounded text-xs">*</code>), membedakan fungsi <strong>MIN</strong> dan <strong>MAX</strong>, serta menuliskan rumus <code class="bg-slate-100 px-1 rounded text-xs">=SUM(C2:D2)</code> dan pengurangan sel.</td>
+                <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-mono text-xs font-bold">11 – 15</span></td>
+              </tr>
+              <!-- Baris 5 -->
+              <tr class="kisi-row hover:bg-slate-50 transition" data-cat="excel">
+                <td class="py-3.5 px-4 text-center font-bold text-slate-500">5</td>
+                <td class="py-3.5 px-4 font-bold text-blue-700">Microsoft Excel: Logika IF & Error #VALUE!</td>
+                <td class="py-3.5 px-4 text-slate-700">Tabel Keuangan Penjualan Koperasi</td>
+                <td class="py-3.5 px-4 text-slate-600">Menggunakan fungsi <code class="bg-slate-100 px-1 rounded text-xs">=AVERAGE()</code>, <code class="bg-slate-100 px-1 rounded text-xs">=MAX()</code>, formula campuran diskon <code class="bg-slate-100 px-1 rounded text-xs">=(C3-500)*D3</code>, menganalisis error <strong>#VALUE!</strong> (sel berisi teks), dan menyusun fungsi logika <strong>IF</strong>.</td>
+                <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-mono text-xs font-bold">16 – 20</span></td>
+              </tr>
+              <!-- Baris 6 -->
+              <tr class="kisi-row hover:bg-slate-50 transition" data-cat="konten">
+                <td class="py-3.5 px-4 text-center font-bold text-slate-500">6</td>
+                <td class="py-3.5 px-4 font-bold text-purple-700">Literasi Digital: Blog vs Vlog</td>
+                <td class="py-3.5 px-4 text-slate-700">Tren Digitalisasi Dakwah Remaja</td>
+                <td class="py-3.5 px-4 text-slate-600">Mengidentifikasi pengertian <strong>Blog</strong> sebagai halaman web berisi artikel tulisan berkala dan membedakannya dengan <strong>Vlog</strong> (konten video/audio-visual).</td>
+                <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 font-mono text-xs font-bold">21 – 22</span></td>
+              </tr>
+              <!-- Baris 7 -->
+              <tr class="kisi-row hover:bg-slate-50 transition" data-cat="konten">
+                <td class="py-3.5 px-4 text-center font-bold text-slate-500">7</td>
+                <td class="py-3.5 px-4 font-bold text-purple-700">Produksi Konten Digital (Video)</td>
+                <td class="py-3.5 px-4 text-slate-700">Proyek Kolaborasi "Sehari Menjadi Santri"</td>
+                <td class="py-3.5 px-4 text-slate-600">Mengelompokkan kegiatan <strong>Pra-Produksi</strong> (ide, <em>script</em>, <em>storyboard</em>) dan <strong>Produksi</strong> (syuting), serta mengurutkan alur kerja pembuatan video dari awal hingga akhir.</td>
+                <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 font-mono text-xs font-bold">23 – 25</span></td>
+              </tr>
+              <!-- Baris 8 -->
+              <tr class="kisi-row hover:bg-slate-50 transition" data-cat="konten">
+                <td class="py-3.5 px-4 text-center font-bold text-slate-500">8</td>
+                <td class="py-3.5 px-4 font-bold text-purple-700">Editing, Etika Konten & Storyline</td>
+                <td class="py-3.5 px-4 text-slate-700">Evaluasi Channel YouTube Madrasah</td>
+                <td class="py-3.5 px-4 text-slate-600">Memilih aplikasi editing video (CapCut/Adobe Premiere), solusi <strong>Noise Reduction</strong>, memilih judul konten edukatif positif bebas Hoaks/SARA, dan merancang <em>storyline</em> POV persuasif.</td>
+                <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 font-mono text-xs font-bold">26 – 30</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tombol Lanjut ke Rangkuman -->
+      <div class="flex justify-end no-print">
+        <button onclick="switchTab('materi')" class="px-5 py-3 rounded-2xl bg-madrasah-700 hover:bg-madrasah-800 text-white font-bold text-sm shadow-md flex items-center gap-2 transition">
+          <span>Lanjut Pelajari Rangkuman Materi</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 2: RANGKUMAN MATERI LENGKAP & INTERAKTIF          -->
+    <!-- ========================================================= -->
+    <section id="tab-materi" class="tab-panel space-y-8">
+      <!-- Intro Rangkuman -->
+      <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">RANGKUMAN LENGKAP</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">Catatan Inti Informatika Kelas IX</h2>
+          <p class="text-sm text-slate-700 mt-1">Semua pembahasan soal nomor 1–30 diringkas lengkap dengan simulasi rute perjalanan, debugger <em>e-Voting</em>, dan laboratorium rumus Excel!</p>
+        </div>
+        <div class="text-4xl sm:text-5xl select-none">🧠📊🎬</div>
+      </div>
+
+      <!-- BAB 1: BERPIKIR KOMPUTASIONAL -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+          <div class="w-10 h-10 rounded-2xl bg-madrasah-600 text-white flex items-center justify-center font-extrabold text-lg shadow">1</div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Berpikir Komputasional (4 Pilar, Rute & e-Voting)</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Mencakup materi soal nomor 1 sampai 10</p>
+          </div>
+        </div>
+
+        <!-- 4 Pilar Cards (Kasus Kemah Regu Elang) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <div class="font-extrabold text-emerald-900 text-base">1️⃣ Dekomposisi (Decomposition)</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              Memecah masalah besar menjadi bagian-bagian kecil agar lebih mudah dikelola.
+            </p>
+            <div class="mt-2 p-2.5 rounded-xl bg-white border border-emerald-100 text-xs text-slate-700">
+              <strong>Contoh (Soal 3):</strong> Ketua regu membagi tugas: <strong>Budi</strong> mengurus perlengkapan tenda dan <strong>Hasan</strong> mengurus konsumsi.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <div class="font-extrabold text-amber-900 text-base">2️⃣ Pengenalan Pola (Pattern Recognition)</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              Menemukan kesamaan atau kebiasaan berulang dari pengalaman sebelumnya.
+            </p>
+            <div class="mt-2 p-2.5 rounded-xl bg-white border border-amber-100 text-xs text-slate-700">
+              <strong>Contoh (Soal 1):</strong> Menyadari bahwa setiap tahun <strong>alat masak, jas hujan, dan P3K pribadi selalu terlupakan</strong>.
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+            <div class="font-extrabold text-sky-900 text-base">3️⃣ Abstraksi (Abstraction)</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              Menyaring informasi utama dan <strong>membuang informasi yang tidak relevan</strong>.
+            </p>
+            <div class="mt-2 p-2.5 rounded-xl bg-white border border-sky-100 text-xs text-slate-700">
+              <strong>Contoh (Soal 2):</strong> Tidak memikirkan <strong>urusan transportasi</strong> karena sudah diurus panitia guru (bukan tanggung jawab regu).
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200">
+            <div class="font-extrabold text-purple-900 text-base">4️⃣ Algoritma (Algorithm)</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
+              Menyusun urutan langkah penyelesaian secara logis, berurutan, dan tepat.
+            </p>
+            <div class="mt-2 p-2.5 rounded-xl bg-white border border-purple-100 text-xs text-slate-700">
+              <strong>Contoh (Soal 4 & 7):</strong> Memilih rute perjalanan berdasarkan jam keberangkatan & menyusun langkah <em>e-Voting</em> secara berurutan.
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator Interaktif Rute Fatimah (Soal 4-6) -->
+        <div class="p-5 rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/50 to-white space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="font-extrabold text-emerald-950 text-base">🛵 Simulator Pemilihan Rute Fatimah ke Madrasah</h4>
+              <p class="text-xs sm:text-sm text-slate-600">Uji pola waktu dan kondisi jalan pada ketiga rute untuk menentukan pilihan paling logis!</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold self-start">Soal 4–6</span>
+          </div>
+
+          <!-- Tombol Kondisi -->
+          <div class="flex flex-wrap gap-2 no-print">
+            <button onclick="setRouteScenario('pagi')" id="btn-rt-pagi" class="rt-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-madrasah-700 text-white shadow-sm">
+              🕕 Berangkat Pukul 06.00 WIB
+            </button>
+            <button onclick="setRouteScenario('macet')" id="btn-rt-macet" class="rt-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700">
+              🕖 Berangkat Pukul 06.45 WIB (Jam Macet)
+            </button>
+            <button onclick="setRouteScenario('tutup')" id="btn-rt-tutup" class="rt-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700">
+              🚧 Jembatan Rute A Ditutup Total
+            </button>
+          </div>
+
+          <!-- Kartu Perbandingan 3 Rute -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="route-cards-grid">
+            <!-- Diisi otomatis oleh JS -->
+          </div>
+          <div id="route-conclusion" class="p-3.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm leading-relaxed">
+            <!-- Diisi otomatis oleh JS -->
+          </div>
+        </div>
+
+        <!-- Debugger Prosedur e-Voting Ketua OSIM (Soal 7-10) -->
+        <div class="p-5 rounded-2xl border-2 border-amber-200 bg-amber-50/40 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="font-extrabold text-amber-950 text-base">🗳️ Debugger Algoritma Prosedur e-Voting Ketua OSIM</h4>
+              <p class="text-xs sm:text-sm text-slate-700">
+                Syarat utama autentikasi agar sistem mengenali identitas siswa: <strong>NIS dan Password</strong>. Bandingkan draf asli yang keliru dengan urutan algoritma yang benar!
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold self-start">Soal 7–10</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-2xl bg-white border border-rose-200 space-y-1.5">
+              <div class="font-extrabold text-rose-700 text-sm">❌ Draf Asli (Bug Logika: 1 - 2 - 3 - 4 - 5 - 6)</div>
+              <p class="text-slate-600">1. Masuk bilik → 2. Ketik NIS & Password → <strong class="text-rose-700 bg-rose-50 px-1 rounded">3. Tekan tombol "Logout"</strong> → 4. Klik foto kandidat...</p>
+              <div class="p-2.5 rounded-xl bg-rose-50 text-rose-800 font-medium mt-2">
+                <strong>Akibat Fatal:</strong> Siswa tidak bisa memilih karena sudah <em>Logout</em> (keluar sistem) sebelum mengklik kandidat!
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-emerald-300 space-y-1.5">
+              <div class="font-extrabold text-emerald-700 text-sm">✅ Urutan Algoritma Benar (1 - 2 - 4 - 6 - 3 - 5)</div>
+              <p class="text-slate-700 leading-relaxed">
+                <strong>1.</strong> Masuk bilik → <strong>2.</strong> Ketik NIS & Password → <strong>4.</strong> Klik foto kandidat → <strong>6.</strong> Klik <em>Submit/Kirim</em> → <strong>3.</strong> Tekan <em>Logout</em> → <strong>5.</strong> Ambil bukti <em>print-out</em>.
+              </p>
+              <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-900 font-medium mt-2">
+                <strong>Solusi Antrean Panjang di Lab:</strong> Ubah sistem menjadi format <strong>Google Form</strong> yang diakses lewat HP siswa di kelas.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAB 2: MICROSOFT EXCEL (PENGOLAH ANGKA) -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+          <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow">2</div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Menguasai Rumus & Fungsi Microsoft Excel</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Mencakup materi soal nomor 11 sampai 20</p>
+          </div>
+        </div>
+
+        <!-- Tabel Kamus Simbol & Fungsi Excel -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
+            <h4 class="font-extrabold text-blue-950 text-base">⌨️ Operator & Ikon Dasar Excel (Soal 11–15)</h4>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2">
+              <li>• <strong>Ikon AutoSum (<code class="bg-white px-1.5 py-0.5 rounded border font-bold">∑</code>):</strong> Ikon huruf Yunani Sigma untuk menjumlahkan data otomatis.</li>
+              <li>• <strong>Simbol Perkalian (<code class="bg-white px-1.5 py-0.5 rounded border font-bold">*</code>):</strong> Disebut <strong>Asterisk (*)</strong>, digunakan untuk mengalikan nilai (misal bobot 2).</li>
+              <li>• <strong>Menjumlahkan 2 Sel:</strong> <code class="font-mono bg-white px-1.5 py-0.5 rounded border text-blue-800 font-bold">=SUM(C2:D2)</code></li>
+              <li>• <strong>Menghitung Selisih:</strong> <code class="font-mono bg-white px-1.5 py-0.5 rounded border text-blue-800 font-bold">=C4-C3</code> (Nilai Chairil dikurangi Bilal).</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+            <h4 class="font-extrabold text-indigo-950 text-base">📐 Fungsi Statistik & Logika IF (Soal 13, 16–20)</h4>
+            <ul class="text-xs sm:text-sm text-slate-700 space-y-2">
+              <li>• <strong><code class="font-mono bg-white px-1 rounded border font-bold">=MIN(...)</code> & <code class="font-mono bg-white px-1 rounded border font-bold">=MAX(...)</code>:</strong> Mencari nilai terkecil & nilai terbesar.</li>
+              <li>• <strong><code class="font-mono bg-white px-1 rounded border font-bold">=AVERAGE(E2:E4)</code>:</strong> Menghitung rata-rata pendapatan.</li>
+              <li>• <strong>Diskon per Barang:</strong> <code class="font-mono bg-white px-1 rounded border font-bold">=(C3-500)*D3</code> (kurangi harga satuan dulu baru dikali jumlah terjual).</li>
+              <li>• <strong>Fungsi Logika IF:</strong> <code class="font-mono bg-white px-1 rounded border font-bold">=IF(E2>50000; "Tercapai"; "Gagal")</code> — teks wajib diapit tanda petik ganda!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Laboratorium Interaktif Spreadsheet & Debugger #VALUE! -->
+        <div class="p-5 rounded-2xl border-2 border-blue-200 bg-gradient-to-b from-blue-50/40 to-white space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="font-extrabold text-blue-950 text-base">🔬 Laboratorium Mini Excel: Uji Penyebab Error <code class="bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded">#VALUE!</code> & Fungsi <code class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">IF</code></h4>
+              <p class="text-xs sm:text-sm text-slate-600">Coba ubah isi sel <strong>D4 (Terjual Spidol)</strong> di bawah ini untuk melihat mengapa pesan <strong>#VALUE!</strong> muncul!</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold self-start">Soal 16–20</span>
+          </div>
+
+          <div class="overflow-x-auto bg-white rounded-2xl border border-slate-300 shadow-sm">
+            <table class="w-full text-left border-collapse font-mono text-xs">
+              <thead>
+                <tr class="bg-slate-200 text-slate-700 border-b border-slate-300">
+                  <th class="p-2.5 border-r border-slate-300 w-10 text-center"></th>
+                  <th class="p-2.5 border-r border-slate-300">A (Kode)</th>
+                  <th class="p-2.5 border-r border-slate-300">B (Nama Barang)</th>
+                  <th class="p-2.5 border-r border-slate-300">C (Harga)</th>
+                  <th class="p-2.5 border-r border-slate-300">D (Terjual)</th>
+                  <th class="p-2.5 border-r border-slate-300">E (=C*D)</th>
+                  <th class="p-2.5">F (=IF(E&gt;50000;...))</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="p-2.5 bg-slate-100 border-r border-slate-300 text-center font-bold">2</td>
+                  <td class="p-2.5 border-r border-slate-200">B01</td>
+                  <td class="p-2.5 border-r border-slate-200 font-sans font-semibold">Buku Tulis</td>
+                  <td class="p-2.5 border-r border-slate-200">5000</td>
+                  <td class="p-2.5 border-r border-slate-200">20</td>
+                  <td class="p-2.5 border-r border-slate-200 font-bold text-slate-900">100000</td>
+                  <td class="p-2.5 text-emerald-700 font-bold">"Tercapai"</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 bg-slate-100 border-r border-slate-300 text-center font-bold">3</td>
+                  <td class="p-2.5 border-r border-slate-200">P01</td>
+                  <td class="p-2.5 border-r border-slate-200 font-sans font-semibold">Pena Hitam</td>
+                  <td class="p-2.5 border-r border-slate-200">3000</td>
+                  <td class="p-2.5 border-r border-slate-200">15</td>
+                  <td class="p-2.5 border-r border-slate-200 font-bold text-slate-900">45000</td>
+                  <td class="p-2.5 text-amber-700 font-bold">"Gagal"</td>
+                </tr>
+                <tr class="bg-amber-50/40">
+                  <td class="p-2.5 bg-slate-100 border-r border-slate-300 text-center font-bold">4</td>
+                  <td class="p-2.5 border-r border-slate-200">S01</td>
+                  <td class="p-2.5 border-r border-slate-200 font-sans font-semibold">Spidol</td>
+                  <td class="p-2.5 border-r border-slate-200">8000</td>
+                  <td class="p-2.5 border-r border-slate-200">
+                    <select id="excel-d4-select" onchange="updateExcelLab()" class="bg-white border border-blue-400 rounded px-2 py-1 font-mono font-bold text-slate-900">
+                      <option value="Puluhan" selected>"Puluhan" (Teks)</option>
+                      <option value="10">10 (Angka)</option>
+                      <option value="5">5 (Angka)</option>
+                    </select>
+                  </td>
+                  <td id="excel-e4-cell" class="p-2.5 border-r border-slate-200 font-extrabold text-rose-600">#VALUE!</td>
+                  <td id="excel-f4-cell" class="p-2.5 font-extrabold text-rose-600">#VALUE!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="excel-lab-note" class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900">
+            ⚠️ <strong>Analisis Error:</strong> Muncul pesan <code class="font-mono font-bold">#VALUE!</code> pada sel E4 karena sel D4 berisi <strong>teks huruf ("Puluhan")</strong>, bukan data angka numerik sehingga tidak bisa dikalikan dengan harga 8000.
+          </div>
+        </div>
+      </div>
+
+      <!-- BAB 3: LITERASI DIGITAL & PRODUKSI KONTEN KREATIF -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-slate-200 space-y-6">
+        <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+          <div class="w-10 h-10 rounded-2xl bg-purple-600 text-white flex items-center justify-center font-extrabold text-lg shadow">3</div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Literasi Digital & Produksi Konten Kreatif</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Mencakup materi soal nomor 21 sampai 30</p>
+          </div>
+        </div>
+
+        <!-- Blog vs Vlog -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200">
+            <div class="font-extrabold text-purple-950 text-base">✍️ Blog (Web Log)</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Halaman web pribadi yang berisi catatan atau artikel yang diperbarui secara berkala dalam bentuk <strong>tulisan teks</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-2xl bg-pink-50/70 border border-pink-200">
+            <div class="font-extrabold text-pink-950 text-base">🎥 Vlog (Video Blog)</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+              Konten digital yang disajikan dalam format <strong>audio-visual (video)</strong>, seperti bercerita atau mendokumentasikan keseharian di depan kamera.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Tahapan Produksi Video -->
+        <div>
+          <h4 class="font-bold text-slate-900 text-base mb-3">🎬 Alur 3 Tahap Pembuatan Konten Video (Jangan Tertukar!)</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+              <div class="inline-block px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-extrabold mb-1">TAHAP 1</div>
+              <div class="font-extrabold text-amber-950 text-sm">Pra-Produksi (Persiapan)</div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                Rapat menentukan ide, menulis <strong>naskah (<em>script</em>)</strong>, dan menggambar <strong><em>storyboard</em></strong>. Jika presenter bingung bicara di depan kamera, kesalahannya ada di tahap ini!
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+              <div class="inline-block px-2 py-0.5 rounded bg-sky-600 text-white text-[10px] font-extrabold mb-1">TAHAP 2</div>
+              <div class="font-extrabold text-sky-950 text-sm">Produksi (Pengambilan Gambar)</div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                Turun ke lokasi membawa kamera, tripod, dan <em>microphone</em> untuk melakukan <strong>syuting (rekaman video)</strong> dan wawancara narasumber.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="inline-block px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-extrabold mb-1">TAHAP 3</div>
+              <div class="font-extrabold text-emerald-950 text-sm">Pasca-Produksi (Editing)</div>
+              <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+                Memotong klip bergoyang dengan <strong>CapCut / Adobe Premiere</strong>, mengurangi bising angin dengan fitur <strong><em>Noise Reduction</em></strong>, dan melakukan <strong><em>render</em></strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Etika Konten & Storyline Persuasif -->
+        <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-2 text-xs sm:text-sm">
+          <div class="font-extrabold text-amber-300">🌟 Etika Konten Positif & Konsep Storyline Vlog Madrasah:</div>
+          <ul class="space-y-1.5 text-slate-200 list-disc list-inside">
+            <li><strong>Konten Madrasah yang Baik:</strong> Edukatif, inspiratif, serta bebas dari unsur Hoaks, SARA, maupun hal mistis yang menakut-nakuti (contoh: <em>"Rahasia Cepat Hapal Al-Quran Metode Tikrar untuk Pemula"</em>).</li>
+            <li><strong>Storyline Vlog Persuasif Calon Siswa Baru:</strong> Gunakan sudut pandang orang pertama (<strong>POV</strong>) santri yang menjalani kegiatan seru: salat dhuha berjamaah, belajar TIK di lab modern, ekstrakurikuler robotik, lalu ajakan bergabung.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tombol Lanjut ke Contoh Soal -->
+      <div class="flex justify-between items-center no-print">
+        <button onclick="switchTab('kisi')" class="px-4 py-3 rounded-2xl bg-white border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+          ← Kembali ke Kisi-Kisi
+        </button>
+        <button onclick="switchTab('soal')" class="px-5 py-3 rounded-2xl bg-madrasah-700 hover:bg-madrasah-800 text-white font-bold text-sm shadow-md flex items-center gap-2 transition">
+          <span>Uji Pemahaman di Contoh Soal</span>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- HALAMAN 3: CONTOH SOAL & SIMULASI UJIAN INTERAKTIF        -->
+    <!-- ========================================================= -->
+    <section id="tab-soal" class="tab-panel space-y-6">
+      <!-- Header Latihan Soal & Skor -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">LATIHAN MANDIRI</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Simulasi Contoh Soal SAS Informatika</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Mencakup 3 format soal ujian: <strong>PG Sederhana</strong>, <strong>PG Kompleks (2 Jawaban)</strong>, dan <strong>Benar–Salah (B-S)</strong>.</p>
+        </div>
+        <div class="flex items-center gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl shrink-0">
+          <div>
+            <div class="text-[11px] text-slate-400 uppercase font-bold">Skor Latihan</div>
+            <div id="quiz-score-display" class="text-xl font-extrabold text-amber-400">Belum Dinilai</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN A: PILIHAN GANDA SEDERHANA -->
+      <div class="space-y-4">
+        <div class="flex items-center gap-2.5 px-1">
+          <span class="px-3 py-1 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">BAGIAN A</span>
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Pilihan Ganda Sederhana (Pilih 1 Jawaban Benar)</h3>
+        </div>
+        <div id="pg-sederhana-container" class="space-y-4"></div>
+      </div>
+
+      <!-- BAGIAN B: PILIHAN GANDA KOMPLEKS (PILIH 2 JAWABAN) -->
+      <div class="space-y-4 pt-4">
+        <div class="flex items-center gap-2.5 px-1">
+          <span class="px-3 py-1 rounded-xl bg-amber-600 text-white text-xs font-extrabold">BAGIAN B</span>
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Pilihan Ganda Kompleks (Pilih 2 Jawaban Benar)</h3>
+        </div>
+        <div id="pg-kompleks-container" class="space-y-4"></div>
+      </div>
+
+      <!-- BAGIAN C: PILIHAN GANDA KOMPLEKS KATEGORI (BENAR - SALAH) -->
+      <div class="space-y-4 pt-4">
+        <div class="flex items-center gap-2.5 px-1">
+          <span class="px-3 py-1 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">BAGIAN C</span>
+          <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Pilihan Ganda Kompleks Kategori (Benar / Salah)</h3>
+        </div>
+        <div id="pg-bs-container" class="space-y-4"></div>
+      </div>
+
+      <!-- Panel Aksi Penilaian & Reset -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+        <div class="text-center sm:text-left">
+          <h4 class="font-extrabold text-slate-900 text-base">Sudah selesai menjawab semua contoh soal?</h4>
+          <p class="text-xs sm:text-sm text-slate-600">Klik tombol periksa untuk melihat nilai akhir beserta kunci & pembahasannya.</p>
+        </div>
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button onclick="resetQuiz()" class="flex-1 sm:flex-none px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            🔄 Ulangi
+          </button>
+          <button onclick="gradeQuiz()" class="flex-1 sm:flex-none px-6 py-3 rounded-2xl bg-madrasah-700 hover:bg-madrasah-800 text-white font-extrabold text-sm shadow-lg transition">
+            ✅ Periksa Jawaban
+          </button>
+        </div>
+      </div>
+
+      <!-- Kotak Hasil Evaluasi (Muncul Setelah Dinilai) -->
+      <div id="quiz-result-banner" class="hidden rounded-3xl p-6 bg-gradient-to-br from-madrasah-900 to-emerald-800 text-white shadow-xl border border-emerald-500/30">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">HASIL EVALUASI BELAJAR</span>
+            <h3 id="result-title" class="text-2xl font-extrabold mt-2">MasyaAllah, Hebat!</h3>
+            <p id="result-desc" class="text-emerald-100 text-sm mt-1">Kamu sudah sangat siap menghadapi ujian SAS Informatika esok hari.</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm px-6 py-4 rounded-2xl text-center border border-white/20 shrink-0">
+            <div class="text-xs uppercase tracking-wider text-emerald-200 font-bold">Nilai Akhir</div>
+            <div id="result-final-score" class="text-4xl font-extrabold text-amber-300 mt-0.5">100</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navigasi Bawah Khusus Mobile (Thumb-Friendly) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-lg z-40 grid grid-cols-3 no-print">
+    <button onclick="switchTab('kisi')" id="mnav-kisi" class="mnav-btn py-2.5 flex flex-col items-center justify-center text-madrasah-700 font-bold text-[11px]">
+      <span class="text-lg">📋</span>
+      <span>Kisi-Kisi</span>
+    </button>
+    <button onclick="switchTab('materi')" id="mnav-materi" class="mnav-btn py-2.5 flex flex-col items-center justify-center text-slate-500 font-semibold text-[11px]">
+      <span class="text-lg">📚</span>
+      <span>Rangkuman</span>
+    </button>
+    <button onclick="switchTab('soal')" id="mnav-soal" class="mnav-btn py-2.5 flex flex-col items-center justify-center text-slate-500 font-semibold text-[11px]">
+      <span class="text-lg">✍️</span>
+      <span>Contoh Soal</span>
+    </button>
+  </nav>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-200/70">
+    <p class="font-semibold text-slate-700">MTsN 3 Tanah Datar — Mata Pelajaran Informatika Kelas IX</p>
+    <p class="mt-1">Selamat belajar & semoga meraih hasil terbaik pada Sumatif Akhir Semester (SAS) Ganjil! 🌟</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- LOGIKA INTERAKTIF JAVASCRIPT                              -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. Notifikasi Toast (Pengganti alert)
+    let toastTimer;
+    function showToast(msg, icon = '💡') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    // 2. Navigasi Antar Tab
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-madrasah-900', 'shadow');
+        btn.classList.add('text-emerald-100', 'hover:bg-white/10');
+      });
+      const activeDesktop = document.getElementById('nav-' + tabName);
+      if (activeDesktop) {
+        activeDesktop.classList.remove('text-emerald-100', 'hover:bg-white/10');
+        activeDesktop.classList.add('bg-white', 'text-madrasah-900', 'shadow');
+      }
+
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        btn.classList.remove('text-madrasah-700', 'font-bold');
+        btn.classList.add('text-slate-500', 'font-semibold');
+      });
+      const activeMobile = document.getElementById('mnav-' + tabName);
+      if (activeMobile) {
+        activeMobile.classList.remove('text-slate-500', 'font-semibold');
+        activeMobile.classList.add('text-madrasah-700', 'font-bold');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 3. Filter Tabel Kisi-Kisi
+    function filterKisi(category, btnEl) {
+      document.querySelectorAll('.kisi-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-madrasah-700', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      btnEl.classList.remove('bg-slate-100', 'text-slate-700');
+      btnEl.classList.add('bg-madrasah-700', 'text-white', 'shadow-sm');
+
+      document.querySelectorAll('.kisi-row').forEach(row => {
+        if (category === 'all' || row.dataset.cat === category) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // 4. Simulator Rute Fatimah (Soal 4-6)
+    function setRouteScenario(scenario) {
+      document.querySelectorAll('.rt-btn').forEach(btn => {
+        btn.className = 'rt-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white border border-slate-300 text-slate-700';
+      });
+      document.getElementById('btn-rt-' + scenario).className = 'rt-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-madrasah-700 text-white shadow-sm';
+
+      const grid = document.getElementById('route-cards-grid');
+      const conclusion = document.getElementById('route-conclusion');
+
+      if (scenario === 'pagi') {
+        grid.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-emerald-100/80 border-2 border-emerald-500">
+            <div class="flex justify-between font-extrabold text-emerald-950 text-xs"><span>⭐ Rute A (Jalan Utama)</span><span>15 Menit</span></div>
+            <p class="text-[11px] text-emerald-900 mt-1">Jarak 5 km, aspal mulus, dan pukul 06.00 belum masuk jam macet pabrik.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+            <div class="flex justify-between font-bold text-slate-800 text-xs"><span>Rute B (Jalan Desa)</span><span>30 Menit</span></div>
+            <p class="text-[11px] text-slate-600 mt-1">Jarak 7 km, jalan berbatu, waktu tempuh konstan 30 menit.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+            <div class="flex justify-between font-bold text-slate-800 text-xs"><span>Rute C (Jalur Angkot)</span><span>35 Menit</span></div>
+            <p class="text-[11px] text-slate-600 mt-1">Jarak 6 km (jalan kaki ke halte lalu naik angkot).</p>
+          </div>
+        `;
+        conclusion.innerHTML = `💡 <strong>Pilihan Terbaik Pukul 06.00 WIB:</strong> Pilih <strong>Rute A</strong> (15 menit) karena belum memasuki jam kemacetan pekerja pabrik (06.30–07.15).`;
+      } else if (scenario === 'macet') {
+        grid.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="flex justify-between font-bold text-rose-800 text-xs"><span>⚠️ Rute A (Macet Parah)</span><span>45 Menit</span></div>
+            <p class="text-[11px] text-rose-700 mt-1">Terjebak macet pekerja pabrik antara jam 06.30 – 07.15.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-100/80 border-2 border-emerald-500">
+            <div class="flex justify-between font-extrabold text-emerald-950 text-xs"><span>⭐ Rute B (Jalan Desa)</span><span>30 Menit</span></div>
+            <p class="text-[11px] text-emerald-900 mt-1">Tidak pernah macet, waktu konstan 30 menit lebih cepat daripada Rute A saat macet.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+            <div class="flex justify-between font-bold text-slate-800 text-xs"><span>Rute C (Jalur Angkot)</span><span>35 Menit</span></div>
+            <p class="text-[11px] text-slate-600 mt-1">Jalan kaki ke halte + angkot (35 menit).</p>
+          </div>
+        `;
+        conclusion.innerHTML = `📊 <strong>Kesimpulan Pola Waktu:</strong> <strong>Rute A adalah rute tercepat, KECUALI jika dilewati antara pukul 06.30 – 07.15</strong> (saat jam tersebut Rute B lebih cepat).`;
+      } else {
+        grid.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-slate-100 border border-slate-300 opacity-60">
+            <div class="flex justify-between font-bold text-slate-600 text-xs"><span>🚧 Rute A (Ditutup)</span><span>Tidak Bisa Lewat</span></div>
+            <p class="text-[11px] text-slate-500 mt-1">Perbaikan jembatan total di pertengahan Rute A.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-slate-200">
+            <div class="flex justify-between font-bold text-slate-800 text-xs"><span>Rute B (Jalan Desa)</span><span>30 Menit</span></div>
+            <p class="text-[11px] text-slate-600 mt-1">Jarak 7 km jalan sempit berbatu.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-100/80 border-2 border-emerald-500">
+            <div class="flex justify-between font-extrabold text-emerald-950 text-xs"><span>⭐ Dekomposisi: Rute C</span><span>2 Tahap</span></div>
+            <p class="text-[11px] text-emerald-900 mt-1">Tahap 1: Jalan kaki ke halte → Tahap 2: Naik angkot ke madrasah.</p>
+          </div>
+        `;
+        conclusion.innerHTML = `🧩 <strong>Dekomposisi Rute Alternatif:</strong> Jika Rute A ditutup, pecah perjalanan menjadi dua langkah: <strong>jalan kaki ke halte, lalu menggunakan Rute C (angkot)</strong>.`;
+      }
+    }
+
+    // 5. Laboratorium Mini Excel (#VALUE! & IF)
+    function updateExcelLab() {
+      const val = document.getElementById('excel-d4-select').value;
+      const e4Cell = document.getElementById('excel-e4-cell');
+      const f4Cell = document.getElementById('excel-f4-cell');
+      const note = document.getElementById('excel-lab-note');
+
+      if (isNaN(Number(val))) {
+        e4Cell.textContent = '#VALUE!';
+        e4Cell.className = 'p-2.5 border-r border-slate-200 font-extrabold text-rose-600';
+        f4Cell.textContent = '#VALUE!';
+        f4Cell.className = 'p-2.5 font-extrabold text-rose-600';
+        note.className = 'p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900';
+        note.innerHTML = `⚠️ <strong>Analisis Error:</strong> Muncul pesan <code class="font-mono font-bold">#VALUE!</code> pada sel E4 karena sel D4 berisi <strong>teks huruf ("Puluhan")</strong>, bukan data angka numerik sehingga tidak bisa dikalikan dengan harga 8000.`;
+      } else {
+        const qty = Number(val);
+        const rev = 8000 * qty;
+        const status = rev > 50000 ? '"Tercapai"' : '"Gagal"';
+        e4Cell.textContent = rev;
+        e4Cell.className = 'p-2.5 border-r border-slate-200 font-extrabold text-slate-900';
+        f4Cell.textContent = status;
+        f4Cell.className = rev > 50000 ? 'p-2.5 font-extrabold text-emerald-700' : 'p-2.5 font-extrabold text-amber-700';
+        note.className = 'p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-900';
+        note.innerHTML = `✅ <strong>Berhasil Dihitung!</strong> Karena D4 berisi angka <strong>${qty}</strong>, Excel menghitung <code class="font-mono font-bold">=C4*D4</code> = <strong>${rev}</strong> dan fungsi <code class="font-mono font-bold">=IF(E4>50000; "Tercapai"; "Gagal")</code> menghasilkan <strong>${status}</strong>.`;
+      }
+    }
+
+    // =========================================================
+    // DATA & RENDER CONTOH SOAL (3 FORMAT RESMI SAS)
+    // =========================================================
+
+    // A. Pilihan Ganda Sederhana (10 Soal mewakili seluruh kisi-kisi Q1-Q30)
+    const pgSederhanaData = [
+      {
+        q: "Ketua regu kemah MTsN menugaskan Budi khusus menangani perlengkapan tenda (pasak, tali, tongkat), sementara Hasan mengurus konsumsi agar persiapan kemah lebih mudah dikelola. Proses memecah masalah besar menjadi bagian-bagian kecil tersebut dalam berpikir komputasional disebut...",
+        options: [
+          "Dekomposisi",
+          "Abstraksi",
+          "Pengenalan Pola",
+          "Algoritma"
+        ],
+        answer: 0,
+        explanation: "Dekomposisi adalah teknik memecah masalah besar atau kompleks menjadi sub-masalah yang lebih kecil sehingga mudah dikerjakan."
+      },
+      {
+        q: "Dalam mempersiapkan perlengkapan kemah, Regu Elang tidak perlu memikirkan urusan transportasi karena sudah diurus oleh panitia guru. Tindakan mengabaikan informasi yang tidak relevan dengan tanggung jawab regu ini merupakan penerapan pilar...",
+        options: [
+          "Pengenalan Pola",
+          "Abstraksi",
+          "Dekomposisi",
+          "Debugging"
+        ],
+        answer: 1,
+        explanation: "Abstraksi adalah proses menyaring hal-hal penting dan membuang/mengabaikan informasi yang tidak relevan dengan fokus penyelesaian masalah."
+      },
+      {
+        q: "Rute A (Jalan Utama) jaraknya 5 km beraspal mulus dengan waktu tempuh normal <strong>15 menit</strong>, tetapi macet parah setiap pukul <strong>06.30 – 07.15</strong> (menjadi 45 menit). Sedangkan Rute B waktu tempuhnya konstan 30 menit. Kesimpulan pola waktu yang paling tepat adalah...",
+        options: [
+          "Rute B selalu menjadi pilihan tercepat di segala waktu",
+          "Rute A adalah rute tercepat kecuali jika dilewati antara pukul 06.30 – 07.15",
+          "Jarak tempuh selalu berbanding lurus dengan waktu tempuh tanpa memandang kemacetan",
+          "Jika berangkat pukul 06.00 WIB sebaiknya memilih Rute B"
+        ],
+        answer: 1,
+        explanation: "Pada jam normal (seperti pukul 06.00), Rute A paling cepat (15 menit). Namun pada jam macet pabrik (06.30–07.15), Rute A melambat menjadi 45 menit sehingga kalah cepat dari Rute B (30 menit)."
+      },
+      {
+        q: "Perhatikan draf prosedur pemilihan Ketua OSIM (<em>e-Voting</em>): <strong>(1) Masuk bilik komputer, (2) Ketik NIS dan Password, (3) Tekan tombol Logout, (4) Klik foto kandidat pilihanmu, (5) Ambil kertas bukti print-out, (6) Klik tombol Submit/Kirim Pilihan</strong>. Urutan algoritma yang paling logis dan benar adalah...",
+        options: [
+          "1 - 2 - 4 - 6 - 3 - 5",
+          "1 - 2 - 4 - 5 - 6 - 3",
+          "2 - 1 - 4 - 6 - 5 - 3",
+          "1 - 4 - 2 - 6 - 3 - 5"
+        ],
+        answer: 0,
+        explanation: "Siswa masuk bilik (1), login dengan NIS & Password (2), memilih foto kandidat (4), mengirim pilihan dengan Submit (6), keluar dari akun dengan Logout (3), lalu mengambil bukti print-out (5)."
+      },
+      {
+        q: "Pada aplikasi pengolah angka <strong>Microsoft Excel</strong>, ikon pada toolbar yang dilambangkan dengan huruf Yunani Sigma (<strong>∑</strong>) berfungsi untuk...",
+        options: [
+          "Mengurutkan data dari A ke Z (Sort & Filter)",
+          "Menjumlahkan nilai secara otomatis (AutoSum)",
+          "Menggabungkan beberapa sel menjadi satu (Merge & Center)",
+          "Memberi warna otomatis pada sel (Conditional Formatting)"
+        ],
+        answer: 1,
+        explanation: "Ikon berlogo Sigma (∑) pada Microsoft Excel adalah AutoSum yang berfungsi untuk menjumlahkan rentang sel secara otomatis."
+      },
+      {
+        q: "Guru ingin mencari <strong>nilai Excel terkecil</strong> di kelas (rentang <code>D2:D4</code>) dan <strong>nilai Word terbesar</strong> di kelas (rentang <code>C2:C4</code>). Nama fungsi Excel secara berurutan yang tepat untuk pencarian tersebut adalah...",
+        options: [
+          "COUNT dan SUM",
+          "MIN dan MAX",
+          "AVERAGE dan MIN",
+          "MAX dan MIN"
+        ],
+        answer: 1,
+        explanation: "Fungsi MIN digunakan untuk mencari nilai terkecil/terendah, sedangkan fungsi MAX digunakan untuk mencari nilai terbesar/tertinggi."
+      },
+      {
+        q: "Pada tabel keuangan koperasi di Microsoft Excel, sel Harga Spidol (<code>C4</code>) berisi angka <code>8000</code>, sedangkan sel Terjual (<code>D4</code>) berisi teks huruf <strong>\"Puluhan\"</strong>. Saat menghitung pendapatan (<code>=C4*D4</code>), muncul pesan error <strong>#VALUE!</strong>. Penyebab utama error tersebut adalah...",
+        options: [
+          "Ukuran kolom E kurang lebar untuk menampilkan angka",
+          "Sel D4 berisi teks huruf (\"Puluhan\"), bukan angka numerik",
+          "Komputer belum terhubung dengan jaringan internet",
+          "Harga satuan spidol melebihi batas maksimal Excel"
+        ],
+        answer: 1,
+        explanation: "Pesan error #VALUE! muncul ketika rumus operasi matematika mencoba menghitung sel yang berisi teks/huruf dan bukan data angka numerik."
+      },
+      {
+        q: "Koperasi MTsN ingin mengisi kolom <em>Status Target</em> untuk baris Buku Tulis (pendapatan di sel <code>E2</code>). Aturannya: jika pendapatan <strong>lebih dari Rp 50.000</strong> maka statusnya <strong>\"Tercapai\"</strong>, jika tidak maka <strong>\"Gagal\"</strong>. Penulisan fungsi logika <code>IF</code> yang paling tepat adalah...",
+        options: [
+          "=IF(E2>50000; \"Tercapai\"; \"Gagal\")",
+          "=IF(E2<50000; \"Gagal\"; \"Tercapai\")",
+          "=IF(E2=50000; \"Tercapai\"; \"Gagal\")",
+          "=IF(E2>50000; Tercapai; Gagal)"
+        ],
+        answer: 0,
+        explanation: "Penulisan fungsi IF yang benar menggunakan operator '>' untuk 'lebih dari' dan wajib mengapit nilai teks hasil ('Tercapai' dan 'Gagal') dengan tanda petik ganda."
+      },
+      {
+        q: "Tim Jurnalistik MTsN mengadakan rapat untuk menentukan ide, menulis naskah (<em>script</em>), dan menggambar <em>storyboard</em> sebelum hari syuting. Kegiatan tersebut termasuk ke dalam tahapan pembuatan konten digital yaitu...",
+        options: [
+          "Pra-Produksi",
+          "Produksi",
+          "Pasca-Produksi",
+          "Distribusi"
+        ],
+        answer: 0,
+        explanation: "Pra-Produksi adalah tahap persiapan sebelum pengambilan gambar, meliputi penentuan ide cerita, penulisan naskah (script), dan pembuatan storyboard."
+      },
+      {
+        q: "Pada tahap <strong>Pasca-Produksi</strong>, panitia ingin memperbaiki hasil rekaman video di mana suara presenter kalah oleh suara angin dan bising motor. Fitur pada aplikasi editing video (seperti CapCut atau Adobe Premiere) yang tepat digunakan untuk mengatasi masalah ini adalah...",
+        options: [
+          "Crop & Rotate",
+          "Noise Reduction (pengurang bising)",
+          "Slow Motion",
+          "Green Screen"
+        ],
+        answer: 1,
+        explanation: "Fitur Noise Reduction berfungsi menyaring dan mengurangi suara bising latar belakang (seperti angin atau lalu lintas) pada rekaman audio video."
+      }
+    ];
+
+    // B. Pilihan Ganda Kompleks — Pilih 2 Jawaban Benar (3 Soal)
+    const pgKompleksData = [
+      {
+        q: "Perhatikan kasus prosedur <em>e-Voting</em> Ketua OSIM di Lab TIK MTsN. Pilihlah <strong>2 (dua) pernyataan yang benar</strong> berdasarkan analisis berpikir komputasional!",
+        options: [
+          "Jika siswa menekan tombol 'Logout' sebelum mengklik foto kandidat, siswa tidak bisa memilih karena sudah keluar dari sistem",
+          "Untuk mengatasi antrean panjang di lab komputer, solusi paling efisien adalah mengubah sistem menjadi format Google Form yang dapat diakses dari HP siswa di kelas",
+          "Syarat utama agar sistem mengenali identitas siswa saat login adalah mengklik tombol Print-out terlebih dahulu",
+          "Urutan algoritma yang paling logis dimulai dari menekan tombol Submit lalu mengetik NIS dan Password"
+        ],
+        answers: [0, 1],
+        explanation: "Menekan Logout di awal menyebabkan akun keluar sebelum memilih (benar), dan penggunaan Google Form via HP di kelas menghilangkan antrean lab komputer (benar)."
+      },
+      {
+        q: "Perhatikan penulisan formula dan operator matematika pada aplikasi <strong>Microsoft Excel</strong>. Pilihlah <strong>2 (dua) pernyataan yang benar</strong>!",
+        options: [
+          "Simbol operator perkalian pada formula Excel dilambangkan dengan tanda Asterisk (*)",
+          "Jika harga satuan Pena Hitam di sel C3 diberi diskon Rp 500 per barang dan jumlah terjual di sel D3, formula pendapatan setelah diskon adalah =(C3-500)*D3",
+          "Untuk menghitung nilai rata-rata pendapatan pada rentang E2 sampai E4, rumus yang digunakan adalah =SUM(E2:E4)",
+          "Untuk menghitung selisih nilai Chairil (C4) dikurangi nilai Bilal (C3), penulisan rumusnya adalah =MINUS(C4:C3)"
+        ],
+        answers: [0, 1],
+        explanation: "Perkalian di Excel menggunakan Asterisk '*' (benar), dan diskon per unit dihitung dengan mengurangi harga satuan terlebih dahulu baru dikalikan jumlah terjual =(C3-500)*D3 (benar)."
+      },
+      {
+        q: "Tim Jurnalistik MTsN membuat proyek video <em>\"Sehari Menjadi Santri\"</em>. Pilihlah <strong>2 (dua) pernyataan yang benar</strong> mengenai tahapan produksi dan etika konten digital!",
+        options: [
+          "Urutan tahapan pembuatan konten digital yang tepat dari awal hingga akhir adalah Pra-Produksi → Produksi → Pasca-Produksi",
+          "Perbedaan utama Blog dan Vlog adalah Blog berisi konten tulisan teks, sedangkan Vlog berisi konten audio-visual (video)",
+          "Kegiatan turun ke asrama membawa kamera dan tripod untuk melakukan syuting termasuk tahap Pasca-Produksi",
+          "Judul konten sensasional seperti 'Mitos Hantu di Kamar Mandi Madrasah' sangat baik untuk edukasi madrasah"
+        ],
+        answers: [0, 1],
+        explanation: "Alur pembuatan video selalu Pra-Produksi → Produksi → Pasca-Produksi (benar), dan Blog berbasis tulisan sedangkan Vlog berbasis video (benar). Syuting masuk tahap Produksi."
+      }
+    ];
+
+    // C. Pilihan Ganda Kompleks Kategori Benar - Salah (2 Paket Soal)
+    const pgBSData = [
+      {
+        title: "Analisis Pernyataan: Berpikir Komputasional & Microsoft Excel",
+        intro: "Tentukan apakah setiap pernyataan berikut bernilai <strong>Benar (B)</strong> atau <strong>Salah (S)</strong>!",
+        statements: [
+          {
+            text: "Pada kasus kemah Regu Elang, membagi tugas kepada Budi (tenda) dan Hasan (konsumsi) merupakan contoh Dekomposisi.",
+            isTrue: true
+          },
+          {
+            text: "Pada Microsoft Excel, rumus yang tepat untuk menjumlahkan nilai Aisyah di sel C2 dan D2 adalah =AVERAGE(C2:D2).",
+            isTrue: false
+          },
+          {
+            text: "Apabila pada sel E6 ingin ditampilkan angka pendapatan paling besar dari rentang E2 sampai E4, rumus yang digunakan adalah =MAX(E2:E4).",
+            isTrue: true
+          },
+          {
+            text: "Dalam fungsi logika =IF(E2>50000; Tercapai; Gagal), penulisan kata Tercapai dan Gagal tanpa tanda petik sudah benar secara aturan Excel.",
+            isTrue: false
+          }
+        ],
+        explanation: "Pernyataan 1 (Benar), Pernyataan 2 (Salah — menjumlahkan menggunakan =SUM(C2:D2), bukan AVERAGE), Pernyataan 3 (Benar), Pernyataan 4 (Salah — data teks dalam rumus Excel wajib diapit tanda petik ganda \"...\")."
+      },
+      {
+        title: "Analisis Pernyataan: Produksi Konten Digital & Editing Video",
+        intro: "Tentukan apakah setiap pernyataan mengenai pembuatan konten digital berikut bernilai <strong>Benar (B)</strong> atau <strong>Salah (S)</strong>!",
+        statements: [
+          {
+            text: "Halaman web pribadi yang berisi catatan atau artikel yang diperbarui secara berkala dalam bentuk tulisan disebut Blog.",
+            isTrue: true
+          },
+          {
+            text: "Aplikasi yang tepat digunakan untuk memotong video yang bergoyang pada tahap Pasca-Produksi adalah Microsoft Excel atau CorelDraw.",
+            isTrue: false
+          },
+          {
+            text: "Presenter tampak kebingungan mau bicara apa di depan kamera disebabkan kesalahan pada tahap Pra-Produksi, yaitu ketiadaan naskah (script) dan storyboard.",
+            isTrue: true
+          },
+          {
+            text: "Rancangan storyline vlog persuasif yang menampilkan sudut pandang orang pertama (POV) aktivitas positif santri di madrasah sangat efektif menarik minat calon siswa baru.",
+            isTrue: true
+          }
+        ],
+        explanation: "Pernyataan 1 (Benar), Pernyataan 2 (Salah — aplikasi editing video adalah CapCut atau Adobe Premiere), Pernyataan 3 (Benar), Pernyataan 4 (Benar)."
+      }
+    ];
+
+    // State jawaban siswa
+    let userPgSederhana = {};
+    let userPgKompleks = {};
+    let userPgBS = {};
+
+    function renderAllQuizzes() {
+      // Render Bagian A
+      const pgAContainer = document.getElementById('pg-sederhana-container');
+      pgAContainer.innerHTML = pgSederhanaData.map((item, idx) => `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200" id="card-pga-${idx}">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div class="flex-1 space-y-3">
+              <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${item.q}</p>
+              <div class="grid grid-cols-1 gap-2 pt-1">
+                ${item.options.map((opt, optIdx) => {
+                  const letters = ['A', 'B', 'C', 'D'];
+                  return `
+                    <button type="button" onclick="selectPgSederhana(${idx}, ${optIdx})" id="pga-${idx}-opt-${optIdx}"
+                      class="pga-opt-${idx} w-full text-left p-3 rounded-2xl border border-slate-200 hover:border-emerald-400 hover:bg-emerald-50/40 transition flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-700">
+                      <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">${letters[optIdx]}</span>
+                      <span>${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <div id="pga-exp-${idx}" class="hidden p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700"></div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Bagian B
+      const pgBContainer = document.getElementById('pg-kompleks-container');
+      pgBContainer.innerHTML = pgKompleksData.map((item, idx) => `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200" id="card-pgb-${idx}">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 11}</span>
+            <div class="flex-1 space-y-3">
+              <div class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold">Pilih 2 Jawaban Benar</div>
+              <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">${item.q}</p>
+              <div class="grid grid-cols-1 gap-2 pt-1">
+                ${item.options.map((opt, optIdx) => `
+                  <button type="button" onclick="togglePgKompleks(${idx}, ${optIdx})" id="pgb-${idx}-opt-${optIdx}"
+                    class="w-full text-left p-3 rounded-2xl border border-slate-200 hover:border-amber-400 hover:bg-amber-50/40 transition flex items-center gap-3 text-xs sm:text-sm font-medium text-slate-700">
+                    <span id="pgb-${idx}-chk-${optIdx}" class="w-6 h-6 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center text-xs font-extrabold shrink-0"></span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div id="pgb-exp-${idx}" class="hidden p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700"></div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Bagian C
+      const pgCContainer = document.getElementById('pg-bs-container');
+      pgCContainer.innerHTML = pgBSData.map((item, idx) => `
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200" id="card-pgc-${idx}">
+          <div class="flex items-start gap-3">
+            <span class="w-7 h-7 rounded-xl bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 14}</span>
+            <div class="flex-1 space-y-3">
+              <div class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-900 text-[11px] font-bold">Kategori Benar (B) / Salah (S)</div>
+              <h4 class="font-extrabold text-slate-900 text-base">${item.title}</h4>
+              <p class="text-xs sm:text-sm text-slate-600">${item.intro}</p>
+              <div class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
+                ${item.statements.map((st, sIdx) => `
+                  <div class="p-3.5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3" id="pgc-${idx}-row-${sIdx}">
+                    <p class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">${st.text}</p>
+                    <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                      <button type="button" onclick="selectBS(${idx}, ${sIdx}, true)" id="pgc-${idx}-s-${sIdx}-B"
+                        class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-emerald-50 transition">
+                        Benar (B)
+                      </button>
+                      <button type="button" onclick="selectBS(${idx}, ${sIdx}, false)" id="pgc-${idx}-s-${sIdx}-S"
+                        class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-rose-50 transition">
+                        Salah (S)
+                      </button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div id="pgc-exp-${idx}" class="hidden p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700"></div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Interaksi PG Sederhana
+    function selectPgSederhana(qIdx, optIdx) {
+      userPgSederhana[qIdx] = optIdx;
+      document.querySelectorAll(`.pga-opt-${qIdx}`).forEach(btn => {
+        btn.classList.remove('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-500/30');
+        btn.classList.add('border-slate-200');
+      });
+      const chosen = document.getElementById(`pga-${qIdx}-opt-${optIdx}`);
+      chosen.classList.remove('border-slate-200');
+      chosen.classList.add('border-emerald-600', 'bg-emerald-50', 'ring-2', 'ring-emerald-500/30');
+    }
+
+    // Interaksi PG Kompleks (Maksimal 2 pilihan)
+    function togglePgKompleks(qIdx, optIdx) {
+      if (!userPgKompleks[qIdx]) userPgKompleks[qIdx] = [];
+      const arr = userPgKompleks[qIdx];
+      const existingPos = arr.indexOf(optIdx);
+
+      if (existingPos > -1) {
+        arr.splice(existingPos, 1);
+      } else {
+        if (arr.length >= 2) {
+          showToast('Untuk PG Kompleks, maksimal pilih 2 jawaban ya! Hapus salah satu jika ingin mengganti.', '⚠️');
+          return;
+        }
+        arr.push(optIdx);
+      }
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`pgb-${qIdx}-opt-${i}`);
+        const chk = document.getElementById(`pgb-${qIdx}-chk-${i}`);
+        if (arr.includes(i)) {
+          btn.classList.add('border-amber-500', 'bg-amber-50');
+          chk.classList.remove('border-slate-300', 'bg-white');
+          chk.classList.add('border-amber-600', 'bg-amber-500', 'text-white');
+          chk.textContent = '✓';
+        } else {
+          btn.classList.remove('border-amber-500', 'bg-amber-50');
+          chk.classList.add('border-slate-300', 'bg-white');
+          chk.classList.remove('border-amber-600', 'bg-amber-500', 'text-white');
+          chk.textContent = '';
+        }
+      }
+    }
+
+    // Interaksi Benar - Salah
+    function selectBS(qIdx, sIdx, val) {
+      if (!userPgBS[qIdx]) userPgBS[qIdx] = {};
+      userPgBS[qIdx][sIdx] = val;
+
+      const btnB = document.getElementById(`pgc-${qIdx}-s-${sIdx}-B`);
+      const btnS = document.getElementById(`pgc-${qIdx}-s-${sIdx}-S`);
+
+      btnB.className = 'px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-emerald-50 transition';
+      btnS.className = 'px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-extrabold text-slate-700 hover:bg-rose-50 transition';
+
+      if (val === true) {
+        btnB.className = 'px-3.5 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs font-extrabold shadow-sm';
+      } else {
+        btnS.className = 'px-3.5 py-2 rounded-xl border-2 border-rose-600 bg-rose-600 text-white text-xs font-extrabold shadow-sm';
+      }
+    }
+
+    // Penilaian Otomatis Seluruh Soal
+    function gradeQuiz() {
+      let earnedPoints = 0;
+      let maxPoints = 0;
+
+      // 1. PG Sederhana
+      pgSederhanaData.forEach((item, idx) => {
+        maxPoints += 1;
+        const userAns = userPgSederhana[idx];
+        const expBox = document.getElementById(`pga-exp-${idx}`);
+        expBox.classList.remove('hidden');
+
+        item.options.forEach((_, oIdx) => {
+          const btn = document.getElementById(`pga-${idx}-opt-${oIdx}`);
+          btn.classList.remove('border-emerald-600', 'bg-emerald-50', 'border-rose-500', 'bg-rose-50');
+        });
+
+        const correctBtn = document.getElementById(`pga-${idx}-opt-${item.answer}`);
+        correctBtn.classList.add('border-emerald-600', 'bg-emerald-50');
+
+        if (userAns === item.answer) {
+          earnedPoints += 1;
+          expBox.innerHTML = `<strong class="text-emerald-700">✅ Benar!</strong> ${item.explanation}`;
+        } else {
+          if (userAns !== undefined) {
+            document.getElementById(`pga-${idx}-opt-${userAns}`).classList.add('border-rose-500', 'bg-rose-50');
+          }
+          expBox.innerHTML = `<strong class="text-rose-700">❌ Belum Tepat.</strong> ${item.explanation}`;
+        }
+      });
+
+      // 2. PG Kompleks
+      pgKompleksData.forEach((item, idx) => {
+        maxPoints += 2;
+        const userArr = userPgKompleks[idx] || [];
+        let subScore = 0;
+        userArr.forEach(ans => {
+          if (item.answers.includes(ans)) subScore += 1;
+        });
+        earnedPoints += subScore;
+
+        const expBox = document.getElementById(`pgb-exp-${idx}`);
+        expBox.classList.remove('hidden');
+        const letters = ['Pernyataan 1', 'Pernyataan 2', 'Pernyataan 3', 'Pernyataan 4'];
+        const correctLabels = item.answers.map(i => letters[i]).join(' & ');
+
+        if (subScore === 2 && userArr.length === 2) {
+          expBox.innerHTML = `<strong class="text-emerald-700">✅ Sempurna (2/2 Benar)!</strong> ${item.explanation}`;
+        } else {
+          expBox.innerHTML = `<strong class="text-amber-700">ℹ️ Kunci Jawaban (${correctLabels}):</strong> ${item.explanation}`;
+        }
+      });
+
+      // 3. PG Kompleks Kategori B-S
+      pgBSData.forEach((item, idx) => {
+        const userMap = userPgBS[idx] || {};
+        let correctCount = 0;
+
+        item.statements.forEach((st, sIdx) => {
+          maxPoints += 1;
+          const row = document.getElementById(`pgc-${idx}-row-${sIdx}`);
+          row.classList.remove('bg-emerald-50/60', 'bg-rose-50/60');
+
+          if (userMap[sIdx] === st.isTrue) {
+            earnedPoints += 1;
+            correctCount += 1;
+            row.classList.add('bg-emerald-50/60');
+          } else {
+            row.classList.add('bg-rose-50/60');
+          }
+        });
+
+        const expBox = document.getElementById(`pgc-exp-${idx}`);
+        expBox.classList.remove('hidden');
+        expBox.innerHTML = `<strong class="text-indigo-800">📊 Skor Bagian Ini (${correctCount}/${item.statements.length}):</strong> ${item.explanation}`;
+      });
+
+      const finalScore = Math.round((earnedPoints / maxPoints) * 100);
+      document.getElementById('quiz-score-display').textContent = `${finalScore} / 100`;
+
+      const banner = document.getElementById('quiz-result-banner');
+      banner.classList.remove('hidden');
+      document.getElementById('result-final-score').textContent = finalScore;
+
+      const titleEl = document.getElementById('result-title');
+      const descEl = document.getElementById('result-desc');
+      if (finalScore >= 85) {
+        titleEl.textContent = 'MasyaAllah, Luar Biasa! 🌟';
+        descEl.textContent = 'Pemahamanmu tentang Berpikir Komputasional, Excel, dan Konten Digital sudah sangat matang!';
+      } else if (finalScore >= 70) {
+        titleEl.textContent = 'Bagus Sekali! Terus Tingkatkan 👍';
+        descEl.textContent = 'Sebagian besar materi sudah kamu kuasai. Cek kembali pembahasan nomor yang masih keliru di atas.';
+      } else {
+        titleEl.textContent = 'Semangat Belajar Lagi! 💪';
+        descEl.textContent = 'Yuk baca ulang tab Rangkuman Materi dan coba simulasi interaktifnya, lalu kerjakan soal ini sekali lagi.';
+      }
+
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Penilaian selesai! Skor latihanmu: ${finalScore}`, '🎉');
+    }
+
+    function resetQuiz() {
+      userPgSederhana = {};
+      userPgKompleks = {};
+      userPgBS = {};
+      document.getElementById('quiz-score-display').textContent = 'Belum Dinilai';
+      document.getElementById('quiz-result-banner').classList.add('hidden');
+      renderAllQuizzes();
+      showToast('Latihan soal berhasil direset. Selamat mencoba kembali!', '🔄');
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      setRouteScenario('pagi');
+      updateExcelLab();
+      renderAllQuizzes();
+    });
+  </script>
+</body>
+</html>
